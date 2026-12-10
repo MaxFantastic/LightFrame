@@ -55,6 +55,7 @@ public static class PresentationTests
             restored.SingleInstance = false; restored.WheelNavigates = true; restored.ShowFilmstrip = true; restored.Save();
             var restoredV7 = UserSettings.Load();
             Check("v070-settings-persist", !restoredV7.SingleInstance && restoredV7.WheelNavigates && restoredV7.ShowFilmstrip);
+            Check("theme-mode-system-and-dark-resolution", new UserSettings().ResolvedThemeMode() == "system" && settings.ResolvedThemeMode() == "dark" && new UserSettings { ThemeMode = "light", Dark = true }.ResolvedThemeMode() == "light");
             var bitmap = BitmapSource.Create(100, 80, 96, 96, PixelFormats.Pbgra32, null, new byte[100 * 80 * 4], 400); bitmap.Freeze();
             var view = new ZoomImageView(); view.Measure(new Size(900, 700)); view.Arrange(new Rect(0, 0, 900, 700));
             view.SetImage(bitmap, 4000, 3000); view.Rotate(); view.Zoom(1.5); view.ActualSize();
@@ -109,7 +110,7 @@ public static class PresentationTests
             var plainInfo = PhotoMetadataReader.Read(plainPng);
             Check("exif-reader-handles-no-exif-cleanly", plainInfo.Camera == null && plainInfo.Exposure == null && plainInfo.DateTaken == null);
 
-            string testPipe = "Qinglan.TestPipe." + Guid.NewGuid().ToString("N");
+            string testPipe = "LightFrame.TestPipe." + Guid.NewGuid().ToString("N");
             string? receivedPipePath = null;
             using (var server = SingleInstanceHost.TryAcquirePrimary(testPipe))
             {

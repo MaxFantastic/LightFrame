@@ -21,7 +21,7 @@ public sealed class SingleInstanceHost : IDisposable
     {
         string normalized = Path.GetFullPath(dataRoot).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).ToUpperInvariant();
         string hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(normalized)))[..16];
-        return $"Qinglan.SingleInstance.{Environment.UserName}.{hash}";
+        return $"LightFrame.SingleInstance.{Environment.UserName}.{hash}";
     }
 
     public static SingleInstanceHost? TryAcquirePrimary(string pipeName)

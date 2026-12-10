@@ -114,7 +114,7 @@ public static class ThumbnailTests
         (long Private, long Working, int Workers) Sample()
         {
             long bytes = 0, working = 0; int workers = 0;
-            foreach (var process in Process.GetProcessesByName("Qinglan"))
+            foreach (var process in Process.GetProcessesByName("LightFrame"))
             {
                 using (process) try
                 {

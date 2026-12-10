@@ -20,19 +20,19 @@ public sealed class AssociationDialog : Window
     public AssociationDialog(Window owner)
     {
         if (owner.IsLoaded) Owner = owner;
-        Title = "图片格式关联 · 清览"; Width = 740; MinWidth = 650; MinHeight = 560;
+        Title = "图片格式关联 · LightFrame（清览）"; Width = 740; MinWidth = 650; MinHeight = 560;
         Height = Math.Max(MinHeight, Math.Min(760, SystemParameters.WorkArea.Height * .9));
         WindowStartupLocation = WindowStartupLocation.CenterOwner; FontFamily = owner.FontFamily; FontSize = 13;
         Resources.MergedDictionaries.Add(owner.Resources);
         SetResourceReference(BackgroundProperty, "PageBrush"); SetResourceReference(ForegroundProperty, "InkBrush");
         bool isDark = owner.Resources["PageBrush"] is SolidColorBrush b && b.Color.R < 64;
         WindowChromeHelper.AttachDarkTitleBar(this, () => isDark);
-        _executable = Environment.ProcessPath ?? throw new IOException("无法确定当前清览程序的位置。");
+        _executable = Environment.ProcessPath ?? throw new IOException("无法确定当前 LightFrame 程序的位置。");
         var root = new Grid { Margin = new Thickness(26) }; Content = root;
         root.RowDefinitions.Add(new() { Height = GridLength.Auto }); root.RowDefinitions.Add(new() { Height = new GridLength(1, GridUnitType.Star) }); root.RowDefinitions.Add(new() { Height = GridLength.Auto });
         var header = new StackPanel(); root.Children.Add(header);
         header.Children.Add(new TextBlock { Text = "图片格式关联", FontSize = 25, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 10) });
-        header.Children.Add(Label("选择清览可以打开的格式，再到 Windows 设置将所需格式设为默认。", 0, 0, 0, 9));
+        header.Children.Add(Label("选择 LightFrame 可以打开的格式，再到 Windows 设置将所需格式设为默认。", 0, 0, 0, 9));
         _location.FontSize = 11; _location.TextWrapping = TextWrapping.Wrap; _location.Margin = new Thickness(0, 0, 0, 14); _location.SetResourceReference(TextBlock.ForegroundProperty, "MutedBrush"); header.Children.Add(_location);
         var choices = new DockPanel { Margin = new Thickness(0, 0, 0, 12) }; header.Children.Add(choices);
         var tools = new StackPanel { Orientation = Orientation.Horizontal }; DockPanel.SetDock(tools, Dock.Right); choices.Children.Add(tools);
@@ -95,7 +95,7 @@ public sealed class AssociationDialog : Window
             foreach (var pair in _rows)
             {
                 var handler = FileAssociations.QueryDefault(pair.Key); bool ours = handler.ProgId?.Equals(FileAssociations.ProgId, StringComparison.OrdinalIgnoreCase) == true;
-                pair.Value.Status.Text = ours ? "默认：清览" : (registered.Contains(pair.Key) ? "已添加 · " : "") + "默认：" + (string.IsNullOrWhiteSpace(handler.Name) ? "未获取" : handler.Name);
+                pair.Value.Status.Text = ours ? "默认：LightFrame" : (registered.Contains(pair.Key) ? "已添加 · " : "") + "默认：" + (string.IsNullOrWhiteSpace(handler.Name) ? "未获取" : handler.Name);
                 pair.Value.Status.ToolTip = pair.Value.Status.Text; pair.Value.Status.SetResourceReference(TextBlock.ForegroundProperty, ours ? "BlueBrush" : "MutedBrush");
             }
         }
@@ -113,7 +113,7 @@ public sealed class AssociationDialog : Window
             if (openSettings)
             {
                 try { FileAssociations.OpenDefaultSettings(); }
-                catch (Exception ex) { _status.Text += "\n系统设置未打开，请手动进入“设置 → 应用 → 默认应用”搜索“清览”。"; _status.ToolTip = ex.Message; }
+                catch (Exception ex) { _status.Text += "\n系统设置未打开，请手动进入“设置 → 应用 → 默认应用”搜索“LightFrame”。"; _status.ToolTip = ex.Message; }
             }
         }
         catch (Exception ex) { _status.Text = "保存未完成：" + ex.Message; }

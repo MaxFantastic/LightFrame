@@ -18,8 +18,8 @@ public static class AssociationTests
         static bool Rejects(Action action) { try { action(); return false; } catch { return true; } }
         try
         {
-            string executable = Path.Combine(output, "程序 位置", "Qinglan.exe"); Directory.CreateDirectory(Path.GetDirectoryName(executable)!); File.WriteAllBytes(executable, [0, 1, 2, 3]);
-            string next = Path.Combine(output, "新版 程序", "Qinglan.exe"); Directory.CreateDirectory(Path.GetDirectoryName(next)!); File.Copy(executable, next);
+            string executable = Path.Combine(output, "程序 位置", "LightFrame.exe"); Directory.CreateDirectory(Path.GetDirectoryName(executable)!); File.WriteAllBytes(executable, [0, 1, 2, 3]);
+            string next = Path.Combine(output, "新版 程序", "LightFrame.exe"); Directory.CreateDirectory(Path.GetDirectoryName(next)!); File.Copy(executable, next);
             Check("format-catalog-matches-viewer-supported-extensions", FileAssociations.Formats.Select(f => f.Extension).ToHashSet(StringComparer.OrdinalIgnoreCase).SetEquals(PhotoItem.Extensions));
             Check("common-selection-excludes-experimental-raw", FileAssociations.Formats.Where(f => f.Common).All(f => !f.Group.Contains("RAW")));
             Check("normalize-case-and-duplicates", FileAssociations.Normalize([" .PNG ", ".jpg", ".png"]).SequenceEqual(new[] { ".jpg", ".png" }));
@@ -28,8 +28,8 @@ public static class AssociationTests
             string command = FileAssociations.OpenCommand(executable), file = Path.Combine(output, "中文 相册", "照片 & 100% #1.png");
             var tokens = SplitCommand(command.Replace("%1", file));
             Check("quoted-open-command-preserves-executable-and-one-unicode-file", tokens.SequenceEqual(new[] { executable, "--open", file }));
-            Check("reject-relative-or-quoted-executable-paths", Rejects(() => FileAssociations.OpenCommand("Qinglan.exe")) && Rejects(() => FileAssociations.OpenCommand("C:\\bad\"path.exe")));
-            Check("default-settings-link-uses-per-user-registered-name", FileAssociations.SettingsUri == "ms-settings:defaultapps?registeredAppUser=Qinglan");
+            Check("reject-relative-or-quoted-executable-paths", Rejects(() => FileAssociations.OpenCommand("LightFrame.exe")) && Rejects(() => FileAssociations.OpenCommand("C:\\bad\"path.exe")));
+            Check("default-settings-link-uses-per-user-registered-name", FileAssociations.SettingsUri == "ms-settings:defaultapps?registeredAppUser=LightFrame");
             Check("startup-no-arguments", StartupArguments.InitialPath([]) == null);
             Check("startup-associated-file-retains-spaces-and-unicode", StartupArguments.InitialPath(["--open", file]) == Path.GetFullPath(file));
             Check("startup-legacy-file-and-directory-arguments", StartupArguments.InitialPath([file]) == file && StartupArguments.InitialPath([output]) == output);
@@ -100,7 +100,7 @@ public static class AssociationTests
             try { Registry.CurrentUser.DeleteSubKeyTree(testKey, false); }
             catch (Exception ex) { results.Add(new { test = "cleanup-private-registry-fixture", passed = false, error = ex.Message }); allPassed = false; }
         }
-        File.WriteAllText(Path.Combine(output, "association-test-report.json"), JsonSerializer.Serialize(new { version = "0.7.0", allPassed, scope = "注册写入和故障回滚仅使用当前用户下 GUID 隔离的测试注册表子树，完成后移除。未改变真实图片格式的候选应用或用户默认选择；界面只在内存构造和测量。", tests = results }, new JsonSerializerOptions { WriteIndented = true }));
+        File.WriteAllText(Path.Combine(output, "association-test-report.json"), JsonSerializer.Serialize(new { version = "0.8.0", allPassed, scope = "注册写入和故障回滚仅使用当前用户下 GUID 隔离的测试注册表子树，完成后移除。未改变真实图片格式的候选应用或用户默认选择；界面只在内存构造和测量。", tests = results }, new JsonSerializerOptions { WriteIndented = true }));
         return allPassed ? 0 : 1;
     }
     private static object? Value(RegistryKey root, string path, string name) { using var key = root.OpenSubKey(path); return key?.GetValue(name); }

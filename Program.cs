@@ -30,12 +30,12 @@ public static class Program
         app.DispatcherUnhandledException += (_, e) =>
         {
             try { File.AppendAllText(Path.Combine(AppPaths.Root, "error.log"), $"{DateTime.Now:O} {e.Exception}\n"); } catch { }
-            MessageBox.Show("这次操作没有完成。你可以换一张图片或重新打开文件夹。\n\n" + e.Exception.Message, "清览", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("这次操作没有完成。你可以换一张图片或重新打开文件夹。\n\n" + e.Exception.Message, "LightFrame（清览）", MessageBoxButton.OK, MessageBoxImage.Information);
             e.Handled = true;
         };
         string? initial;
         try { initial = StartupArguments.InitialPath(args); }
-        catch (Exception ex) { MessageBox.Show(ex.Message, "清览", MessageBoxButton.OK, MessageBoxImage.Information); return 1; }
+        catch (Exception ex) { MessageBox.Show(ex.Message, "LightFrame（清览）", MessageBoxButton.OK, MessageBoxImage.Information); return 1; }
         _ = Task.Run(ArchiveLibrary.CleanupStaleSessions);
         SingleInstanceHost? instanceHost = null;
         if (!StartupArguments.ForceNewWindow(args) && UserSettings.Load().SingleInstance)

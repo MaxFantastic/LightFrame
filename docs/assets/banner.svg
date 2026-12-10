@@ -1,87 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="清览 Qinglan — 面向 Windows 11 x64 的轻盈高速本地图片查看器">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="LightFrame 清览 Banner">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#14161B"/>
-      <stop offset="55%" stop-color="#1B202A"/>
-      <stop offset="100%" stop-color="#1E2838"/>
+    <linearGradient id="bg-lf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="55%" stop-color="#161D29"/>
+      <stop offset="100%" stop-color="#0F1724"/>
     </linearGradient>
-    <radialGradient id="glowBlue" cx="0.82" cy="0.22" r="0.55">
-      <stop offset="0%" stop-color="#007AFF" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#007AFF" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowCyan" cx="0.14" cy="0.86" r="0.45">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
+    <radialGradient id="glow-lf-blue" cx="79%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="iconTile" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1B8EFF"/>
-      <stop offset="100%" stop-color="#0066D6"/>
-    </linearGradient>
-    <clipPath id="cardClip">
-      <rect width="1200" height="300" rx="20"/>
-    </clipPath>
+    <radialGradient id="glow-lf-indigo" cx="18%" cy="85%" r="36%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-lf" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="1"/>
+    </pattern>
   </defs>
 
-  <g clip-path="url(#cardClip)">
-    <rect width="1200" height="300" fill="url(#bg)"/>
-    <rect width="1200" height="300" fill="url(#glowBlue)"/>
-    <rect width="1200" height="300" fill="url(#glowCyan)"/>
+  <rect width="1280" height="360" rx="20" fill="url(#bg-lf)"/>
+  <rect width="1280" height="360" rx="20" fill="url(#grid-lf)" opacity="0.4"/>
+  <rect width="1280" height="360" rx="20" fill="url(#glow-lf-blue)"/>
+  <rect width="1280" height="360" rx="20" fill="url(#glow-lf-indigo)"/>
+  <rect x="1.5" y="1.5" width="1277" height="357" rx="19" fill="none" stroke="#243044" stroke-width="2"/>
 
-    <!-- Subtle right-side masonry card motif -->
-    <g opacity="0.22" stroke="#64748B" stroke-width="1">
-      <rect x="820" y="34" width="102" height="134" rx="12" fill="#242936"/>
-      <rect x="934" y="34" width="102" height="86" rx="12" fill="#242936"/>
-      <rect x="1048" y="34" width="102" height="114" rx="12" fill="#242936"/>
-      <rect x="820" y="180" width="102" height="92" rx="12" fill="#242936"/>
-      <rect x="934" y="132" width="102" height="140" rx="12" fill="#242936"/>
-      <rect x="1048" y="160" width="102" height="112" rx="12" fill="#242936"/>
+  <!-- Left Content -->
+  <g transform="translate(68, 56)">
+    <rect x="0" y="0" width="308" height="28" rx="14" fill="#182234" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <circle cx="16" cy="14" r="4.5" fill="#38BDF8"/>
+    <text x="30" y="19" fill="#BAE6FD" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600" letter-spacing="0.6">LIGHT SUITE · v0.8.0 · WIN11 x64</text>
+
+    <text x="0" y="92" fill="#F8FAFC" font-family="'Segoe UI', 'Microsoft YaHei UI', system-ui, sans-serif" font-size="58" font-weight="800" letter-spacing="-0.8">LightFrame</text>
+    <text x="328" y="90" fill="#7DD3FC" font-family="'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="36" font-weight="700">· 清览</text>
+    <text x="2" y="135" fill="#CBD5E1" font-family="'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="20.5" font-weight="500">Light 系列轻盈高速本地图片查看器 · 38ms 4K 解码 · 23 种格式与动图</text>
+
+    <g transform="translate(0, 174)">
+      <rect x="0" y="0" width="144" height="34" rx="8" fill="#152031" stroke="#38BDF8" stroke-opacity="0.5"/>
+      <text x="72" y="22" text-anchor="middle" fill="#7DD3FC" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="600">38 ms 4K 解码</text>
+
+      <rect x="156" y="0" width="154" height="34" rx="8" fill="#152031" stroke="#64748B" stroke-opacity="0.55"/>
+      <text x="233" y="22" text-anchor="middle" fill="#E2E8F0" font-family="'Microsoft YaHei UI', sans-serif" font-size="13" font-weight="600">跟随系统深浅主题</text>
+
+      <rect x="322" y="0" width="174" height="34" rx="8" fill="#152031" stroke="#64748B" stroke-opacity="0.55"/>
+      <text x="409" y="22" text-anchor="middle" fill="#E2E8F0" font-family="'Microsoft YaHei UI', sans-serif" font-size="13" font-weight="600">GIF/WebP · ZIP/CBZ</text>
+    </g>
+  </g>
+
+  <!-- Right Layered Photo Gallery + Raccoon Silhouette Stamp Aesthetic -->
+  <g transform="translate(806, 40)">
+    <!-- Back Polaroid Frame -->
+    <g transform="rotate(-8 130 140)">
+      <rect x="24" y="26" width="214" height="236" rx="14" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="40" y="42" width="182" height="170" rx="6" fill="#38BDF8" fill-opacity="0.88"/>
+      <polygon points="40,212 104,132 162,188 188,156 222,212" fill="#F8FAFC" opacity="0.9"/>
     </g>
 
-    <!-- Highlighted tile accent -->
-    <g opacity="0.55">
-      <rect x="934" y="132" width="102" height="140" rx="12" fill="#0F172A" stroke="#469FFF" stroke-width="1.8"/>
-      <circle cx="1014" cy="152" r="8" fill="#1E293B"/>
-      <path d="M1014,156 C1012.8,154.8 1009.5,152.5 1009.5,150.2 C1009.5,148.2 1012.5,148.2 1014,150 C1015.5,148.2 1018.5,148.2 1018.5,150.2 C1018.5,152.5 1015.2,154.8 1014,156 Z" fill="#FF708B"/>
-    </g>
+    <!-- Front Main Polaroid Frame with Minimalist Raccoon Stamp -->
+    <g transform="translate(154, 18)">
+      <rect x="8" y="10" width="224" height="248" rx="16" fill="#090D14" opacity="0.55"/>
+      <rect x="0" y="0" width="224" height="248" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <rect x="18" y="18" width="188" height="176" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
 
-    <!-- App Icon Tile using Qinglan's exact IconPhoto geometry -->
-    <g transform="translate(68, 66)">
-      <rect width="74" height="74" rx="20" fill="url(#iconTile)"/>
-      <rect x="0.75" y="0.75" width="72.5" height="72.5" rx="19.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
-      <g transform="translate(15, 15) scale(1.833)">
-        <path d="M3,4 L21,4 21,20 3,20 Z M3,16 L9,10 15,16 18,13 21,16 M16,8 A1.5,1.5 0 1 0 19,8 A1.5,1.5 0 1 0 16,8"
-              fill="none" stroke="#FFFFFF" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Minimalist Flat-Vector Raccoon Stamp Inside Frame -->
+      <g transform="translate(112, 108)">
+        <!-- Ears -->
+        <polygon points="-58,-22 -44,-60 -16,-36" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
+        <polygon points="-50,-28 -42,-50 -23,-35" fill="#1E293B"/>
+        <polygon points="58,-22 44,-60 16,-36" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
+        <polygon points="50,-28 42,-50 23,-35" fill="#1E293B"/>
+        <!-- Head Fur -->
+        <ellipse cx="0" cy="-2" rx="62" ry="44" fill="#9CA3AF"/>
+        <!-- White Eye Mask Ring -->
+        <path d="M -56,6 Q -32,-22 0,-6 Q 32,-22 56,6 Q 48,38 0,38 Q -48,38 -56,6 Z" fill="#FFFFFF"/>
+        <!-- Eye Patches -->
+        <ellipse cx="-25" cy="4" rx="18" ry="15" transform="rotate(-14 -25 4)" fill="#1E293B"/>
+        <ellipse cx="25" cy="4" rx="18" ry="15" transform="rotate(14 25 4)" fill="#1E293B"/>
+        <!-- Crescent Eyes -->
+        <circle cx="-22" cy="3" r="6" fill="#FFFFFF"/>
+        <circle cx="-20" cy="3" r="3" fill="#1E293B"/>
+        <circle cx="22" cy="3" r="6" fill="#FFFFFF"/>
+        <circle cx="20" cy="3" r="3" fill="#1E293B"/>
+        <!-- Nose & Smile -->
+        <ellipse cx="0" cy="18" rx="7" ry="4.5" fill="#1E293B"/>
+        <path d="M -7,26 Q 0,32 7,26" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
       </g>
+
+      <rect x="24" y="210" width="96" height="8" rx="4" fill="#CBD5E1"/>
+      <rect x="174" y="208" width="28" height="12" rx="6" fill="#38BDF8" fill-opacity="0.25"/>
     </g>
-
-    <!-- Title & Subtitle -->
-    <text x="164" y="102" fill="#F8FAFC" font-family="Microsoft YaHei UI, Segoe UI, PingFang SC, sans-serif" font-size="38" font-weight="700" letter-spacing="0.5">清览 · Qinglan</text>
-    <text x="166" y="136" fill="#94A3B8" font-family="Microsoft YaHei UI, Segoe UI, PingFang SC, sans-serif" font-size="16">留一点时间，看照片 — 面向 Windows 11 x64 的轻盈高速本地图片查看器</text>
-
-    <!-- Feature highlight line -->
-    <text x="68" y="190" fill="#CBD5E1" font-family="Microsoft YaHei UI, Segoe UI, PingFang SC, sans-serif" font-size="14.5">
-      原比例瀑布流 · 极速 38 ms 4K 解码 · GIF/WebP 动图 · ZIP/CBZ 图包 · EXIF 信息 · 23 种格式关联
-    </text>
-
-    <!-- Refined Pill Tags -->
-    <g transform="translate(68, 218)" font-family="Microsoft YaHei UI, Segoe UI, PingFang SC, sans-serif" font-size="12.5" font-weight="600">
-      <rect x="0" y="0" width="84" height="32" rx="16" fill="#007AFF" fill-opacity="0.24" stroke="#469FFF" stroke-opacity="0.65"/>
-      <text x="42" y="20.5" fill="#7CC0FF" text-anchor="middle">v0.7.0</text>
-
-      <rect x="96" y="0" width="136" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.14"/>
-      <text x="164" y="20.5" fill="#E2E8F0" text-anchor="middle">Windows 11 x64</text>
-
-      <rect x="244" y="0" width="120" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.14"/>
-      <text x="304" y="20.5" fill="#E2E8F0" text-anchor="middle">.NET 10 WPF</text>
-
-      <rect x="376" y="0" width="136" height="32" rx="16" fill="#10B981" fill-opacity="0.16" stroke="#34D399" stroke-opacity="0.45"/>
-      <text x="444" y="20.5" fill="#6EE7B7" text-anchor="middle">38 ms 4K 解码</text>
-
-      <rect x="524" y="0" width="144" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.14"/>
-      <text x="596" y="20.5" fill="#E2E8F0" text-anchor="middle">221 项自测通过</text>
-    </g>
-
-    <!-- Outer crisp border -->
-    <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="19.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
   </g>
 </svg>

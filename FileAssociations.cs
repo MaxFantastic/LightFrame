@@ -11,12 +11,12 @@ public sealed record DefaultHandler(string? ProgId, string? Name);
 
 public static class FileAssociations
 {
-    public const string RegisteredName = "Qinglan";
-    public const string ProgId = "Qinglan.Image.1";
-    public const string CapabilitiesPath = @"Software\QinglanPrototype\Capabilities";
-    public const string IntegrationPath = @"Software\QinglanPrototype\Integration";
+    public const string RegisteredName = "LightFrame";
+    public const string ProgId = "LightFrame.Image.1";
+    public const string CapabilitiesPath = @"Software\LightFrame\Capabilities";
+    public const string IntegrationPath = @"Software\LightFrame\Integration";
     public const string ClassesPath = @"Software\Classes";
-    public const string ApplicationsPath = @"Software\Classes\Applications\Qinglan.exe";
+    public const string ApplicationsPath = @"Software\Classes\Applications\LightFrame.exe";
     public static string SettingsUri => "ms-settings:defaultapps?registeredAppUser=" + Uri.EscapeDataString(RegisteredName);
     public static readonly IReadOnlyList<AssociationFormat> Formats = new AssociationFormat[] {
         new(".jpg", "JPEG 图片", "常见图片", true), new(".jpeg", "JPEG 图片", "常见图片", true), new(".jfif", "JPEG 图片", "常见图片", true),
@@ -31,13 +31,13 @@ public static class FileAssociations
     {
         var selected = extensions.Select(e => e.Trim().ToLowerInvariant()).Distinct(StringComparer.OrdinalIgnoreCase).ToHashSet(StringComparer.OrdinalIgnoreCase);
         if (selected.Count == 0) throw new ArgumentException("请至少选择一种图片格式。");
-        if (selected.Any(e => !PhotoItem.Extensions.Contains(e))) throw new ArgumentException("选择中包含清览尚不支持的格式。");
+        if (selected.Any(e => !PhotoItem.Extensions.Contains(e))) throw new ArgumentException("选择中包含 LightFrame 尚不支持的格式。");
         return Formats.Where(f => selected.Contains(f.Extension)).Select(f => f.Extension).ToArray();
     }
     public static string OpenCommand(string executable)
     {
         if (!Path.IsPathFullyQualified(executable) || executable.Contains('"') || !Path.GetExtension(executable).Equals(".exe", StringComparison.OrdinalIgnoreCase))
-            throw new ArgumentException("请使用清览程序的完整路径。");
+            throw new ArgumentException("请使用 LightFrame 程序的完整路径。");
         return '"' + Path.GetFullPath(executable) + "\" --open \"%1\"";
     }
     public static string[] ReadRegistered(RegistryKey root)
@@ -53,7 +53,7 @@ public static class FileAssociations
     public static void Register(RegistryKey root, string executable, IEnumerable<string> extensions, Action? notify = null, Action<int>? afterMutation = null)
     {
         string[] selected = Normalize(extensions); string command = OpenCommand(executable);
-        if (!File.Exists(executable)) throw new FileNotFoundException("找不到要关联的清览程序，请从固定位置运行后重试。", executable);
+        if (!File.Exists(executable)) throw new FileNotFoundException("找不到要关联的 LightFrame 程序，请从固定位置运行后重试。", executable);
         executable = Path.GetFullPath(executable);
         var journal = new RegistryJournal(root); int mutations = 0;
         void Set(string path, string name, object value, RegistryValueKind kind = RegistryValueKind.String)
@@ -62,19 +62,19 @@ public static class FileAssociations
         string image = ClassesPath + "\\" + ProgId;
         try
         {
-            Set(image, "", "清览图片"); Set(image, "FriendlyTypeName", "清览图片");
+            Set(image, "", "LightFrame 图片"); Set(image, "FriendlyTypeName", "LightFrame 图片");
             Set(image + @"\DefaultIcon", "", '"' + executable + "\",0");
             Set(image + @"\shell", "", "open"); Set(image + @"\shell\open", "MultiSelectModel", "Single");
             Set(image + @"\shell\open\command", "", command);
-            Set(image + @"\Application", "ApplicationName", "清览");
-            Set(image + @"\Application", "ApplicationDescription", "轻盈的本地图片查看器，支持图片墙和 GIF / WebP 动图。");
+            Set(image + @"\Application", "ApplicationName", "LightFrame");
+            Set(image + @"\Application", "ApplicationDescription", "LightFrame（清览）— Light 系列轻量本地图片查看器，支持图片墙与 GIF / WebP 动图。");
             Set(image + @"\Application", "ApplicationIcon", '"' + executable + "\",0");
-            Set(ApplicationsPath, "FriendlyAppName", "清览");
+            Set(ApplicationsPath, "FriendlyAppName", "LightFrame");
             Set(ApplicationsPath + @"\DefaultIcon", "", '"' + executable + "\",0");
             Set(ApplicationsPath + @"\shell\open", "MultiSelectModel", "Single");
             Set(ApplicationsPath + @"\shell\open\command", "", command);
-            Set(CapabilitiesPath, "ApplicationName", "清览");
-            Set(CapabilitiesPath, "ApplicationDescription", "本地图片查看器，支持瀑布流、收藏及 GIF / WebP 动图。");
+            Set(CapabilitiesPath, "ApplicationName", "LightFrame");
+            Set(CapabilitiesPath, "ApplicationDescription", "LightFrame（清览）本地图片查看器，支持瀑布流、收藏及 GIF / WebP 动图。");
             Set(CapabilitiesPath, "ApplicationIcon", '"' + executable + "\",0");
             Set(IntegrationPath, "ExecutablePath", executable);
             var wanted = selected.ToHashSet(StringComparer.OrdinalIgnoreCase);

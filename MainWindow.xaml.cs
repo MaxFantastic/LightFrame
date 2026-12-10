@@ -30,6 +30,7 @@ public partial class MainWindow : Window
     private readonly DispatcherTimer _searchTimer = new() { Interval = TimeSpan.FromMilliseconds(180) };
     private readonly UserSettings _settings = UserSettings.Load();
     private bool _closed, _dark;
+    private string _themeMode = "system";
     private int _folderVersion, _previewVersion, _previewIndex, _previewReadyVersion;
     private double _returnOffset;
     private bool _fullScreen;
@@ -57,7 +58,9 @@ public partial class MainWindow : Window
             Left = bounds.Left.Value;
             Top = bounds.Top.Value;
         }
-        _dark = _settings.Dark;
+        _themeMode = _settings.ResolvedThemeMode();
+        _dark = ResolveDarkTheme();
+        SystemEvents.UserPreferenceChanged += OnSystemPreferenceChanged;
         SourceInitialized += (_, _) =>
         {
             WindowChromeHelper.ApplyDarkTitleBar(this, _dark);
@@ -115,7 +118,8 @@ public partial class MainWindow : Window
         };
         Closed += (_, _) =>
         {
-            _closed = true; _folderCts.Cancel(); _thumbCts.Cancel(); _filmstripCts.Cancel();
+            _closed = true;
+            SystemEvents.UserPreferenceChanged -= OnSystemPreferenceChanged; _folderCts.Cancel(); _thumbCts.Cancel(); _filmstripCts.Cancel();
             _previewCts.Cancel(); _detailCts.Cancel(); _neighborCts.Cancel(); _exifCts.Cancel();
             _detailTimer.Stop(); _fullScreenChromeTimer.Stop(); _previewIdleClearTimer.Stop();
             _thumbTimer.Stop(); _layoutTimer.Stop(); _searchTimer.Stop(); _images.Dispose(); _previews.Dispose();
@@ -140,6 +144,7 @@ public partial class MainWindow : Window
             _settings.PreviewBackdrop = (int)ZoomView.Backdrop;
             _settings.WheelNavigates = ZoomView.WheelNavigates;
             _settings.ShowFilmstrip = _showFilmstrip;
+            _settings.ThemeMode = _themeMode;
             _settings.Dark = _dark; _settings.TileWidth = SizeSlider.Value; _settings.Square = Wall.Square;
             _settings.ShowNames = Wall.ShowNames; _settings.Sort = SortBox.SelectedIndex; _settings.SortDescending = _sortDescending; _settings.Save();
         };
@@ -209,7 +214,7 @@ public partial class MainWindow : Window
         Heading.Text = new DirectoryInfo(folder).Name is { Length: > 0 } name ? name : "照片";
         FolderText.Text = $"正在读取文件夹… · {folder}";
         FolderText.ToolTip = folder;
-        Title = $"{Heading.Text} · 清览";
+        Title = $"{Heading.Text} · LightFrame";
         UpdateLibraryNavigation();
         EmptyState.Visibility = Visibility.Collapsed;
 
@@ -557,13 +562,34 @@ public partial class MainWindow : Window
             button.Click += async (_, _) => await OpenFolderAsync(folder); RecentFolders.Children.Add(button);
         }
     }
+    private bool ResolveDarkTheme() => _themeMode switch
+    {
+        "dark" => true,
+        "light" => false,
+        _ => WindowChromeHelper.IsSystemDarkTheme()
+    };
+    private void OnSystemPreferenceChanged(object sender, UserPreferenceChangedEventArgs e)
+    {
+        if (e.Category != UserPreferenceCategory.General || _themeMode != "system" || _closed) return;
+        Dispatcher.BeginInvoke(() =>
+        {
+            if (_closed || _themeMode != "system") return;
+            ApplyTheme();
+        });
+    }
     private void ApplyTheme()
     {
+        _dark = ResolveDarkTheme();
         string[] keys = ["PageBrush", "SurfaceBrush", "InkBrush", "MutedBrush", "LineBrush", "ChipBrush", "PlaceholderBrush", "SidebarBrush", "SelectionBrush", "BlueBrush"];
         string[] colors = _dark ? ["#18191D", "#24262C", "#F5F5F7", "#9A9FAA", "#34363D", "#292C33", "#292C32", "#1D1E23", "#243A56", "#469FFF"] : ["#FAFAFC", "#FFFFFF", "#1D1D1F", "#7D818B", "#E5E7EC", "#EEEFF3", "#EDEEF2", "#F3F4F7", "#E5EFFF", "#007AFF"];
         for (int i = 0; i < keys.Length; i++) Resources[keys[i]] = (SolidColorBrush)new BrushConverter().ConvertFrom(colors[i])!;
         Wall.Placeholder = (Brush)Resources["PlaceholderBrush"]; Wall.ForegroundBrush = (Brush)Resources["MutedBrush"]; Wall.InvalidateVisual();
-        ThemeButton.Content = _dark ? "浅色外观" : "深色外观";
+        ThemeButton.Content = _themeMode switch
+        {
+            "dark" => "外观：深色",
+            "light" => "外观：浅色",
+            _ => "外观：跟随系统"
+        };
         WindowChromeHelper.ApplyDarkTitleBar(this, _dark);
         UpdateModeButtons(); UpdateLibraryNavigation(); UpdateFilterCaption();
     }
@@ -592,7 +618,22 @@ public partial class MainWindow : Window
     private void ZoomIn_Click(object sender, RoutedEventArgs e) => ZoomView.Zoom(1.25);
     private void ZoomOut_Click(object sender, RoutedEventArgs e) => ZoomView.Zoom(.8);
     private void Rotate_Click(object sender, RoutedEventArgs e) => ZoomView.Rotate();
-    private void Theme_Click(object sender, RoutedEventArgs e) { _dark = !_dark; ApplyTheme(); }
+    private void Theme_Click(object sender, RoutedEventArgs e)
+    {
+        _themeMode = _themeMode switch
+        {
+            "system" => "dark",
+            "dark" => "light",
+            _ => "system"
+        };
+        ApplyTheme();
+        ShowToast(_themeMode switch
+        {
+            "dark" => "已切换为深色外观",
+            "light" => "已切换为浅色外观",
+            _ => "外观已设为跟随 Windows 系统主题"
+        });
+    }
     private void FullScreen_Click(object sender, RoutedEventArgs e) => ToggleFullScreen();
     private void ToggleFullScreen()
     {
@@ -655,7 +696,14 @@ public partial class MainWindow : Window
         else if (e.Key == Key.Escape)
         {
             if (_fullScreen) ToggleFullScreen();
+            else if (Preview.Visibility == Visibility.Visible && InfoPanel.Visibility == Visibility.Visible)
+            {
+                InfoPanel.Visibility = Visibility.Collapsed;
+                InfoButton.Background = Brushes.Transparent;
+                ZoomView.Focus();
+            }
             else if (Preview.Visibility == Visibility.Visible) BackToGallery();
+            else if (FilterPanel.Visibility == Visibility.Visible) { FilterPanel.Visibility = Visibility.Collapsed; Reflow(); }
             else if (Wall.SelectionCount > 1) Wall.ClearMultiSelection();
             e.Handled = true;
         }
@@ -678,12 +726,20 @@ public partial class MainWindow : Window
         if (e.Data.GetData(DataFormats.FileDrop) is string[] { Length: > 0 } paths) await OpenPathAsync(paths[0]);
     }
     private void Help_Click(object sender, RoutedEventArgs e) => MessageBox.Show(this,
-        "清览 · 0.7.0\n\n双击图片 / Enter：查看大图（支持直接拖入或打开 .zip / .cbz 图包）\nCtrl + A / Ctrl + 点击 / Shift + 点击：图库多选批量整理\nCtrl + F：搜索名称或子文件夹\n0：适应窗口　1：100% 查看　+ / -：缩放\nR / Shift + R：顺时针 / 逆时针旋转\nB：切换画布背景（自动棋盘格 / 浅色 / 深色）\nG：显示 / 隐藏底部缩略图条　T / Ctrl + T：窗口置顶\nI / Alt + Enter：图片信息（含 EXIF）\nCtrl + Shift + S：另存为 / 格式转换（JPG / PNG / WebP / BMP）\n右键 / Shift + F10：图片操作与看图设置\nF：收藏 / 取消收藏\nF2：重命名（保留扩展名）\nDelete：移到回收站（先确认）\nCtrl + C：复制图片文件　Ctrl + Shift + C：复制完整路径\nCtrl + Alt + C：复制图像画面　Ctrl + V：粘贴查看图片\nCtrl + O：打开文件夹　F5：刷新（普通目录亦支持自动监听刷新）\nCtrl + 滚轮：调整图片墙大小　鼠标侧键：大图上下切图\nEsc：取消多选 / 清空搜索 / 返回图片墙　F11：全屏（自动隐藏工具栏）\n\n左侧“图片格式关联”可单独勾选 23 种格式，添加到“打开方式”，再由 Windows 设置完成默认应用选择。移动或更换程序位置后重新保存关联。\n\n超长竖图按总像素预算自适应突破 4096 限制（最高 16384 像素）；GIF / WebP 支持播放、暂停、逐帧、定位和倍速：空格播放/暂停，[ 和 ] 逐帧。显示旋转不会修改原文件。", "清览", MessageBoxButton.OK, MessageBoxImage.Information);
+        "LightFrame（清览）· 0.8.0 · Light 系列\n\n双击图片 / Enter：查看大图（支持直接拖入或打开 .zip / .cbz 图包）\nCtrl + A / Ctrl + 点击 / Shift + 点击：图库多选批量整理\nCtrl + F：搜索名称或子文件夹\n0：适应窗口　1：100% 查看　+ / -：缩放\nR / Shift + R：顺时针 / 逆时针旋转\nB：切换画布背景（自动棋盘格 / 浅色 / 深色）\nG：显示 / 隐藏底部缩略图条　T / Ctrl + T：窗口置顶\nI / Alt + Enter：图片信息（含 EXIF）\nCtrl + Shift + S：另存为 / 格式转换（JPG / PNG / WebP / BMP）\n右键 / Shift + F10：图片操作与看图设置\nF：收藏 / 取消收藏\nF2：重命名（保留扩展名）\nDelete：移到回收站（先确认）\nCtrl + C：复制图片文件　Ctrl + Shift + C：复制完整路径\nCtrl + Alt + C：复制图像画面　Ctrl + V：粘贴查看图片\nCtrl + O：打开文件夹　F5：刷新（普通目录亦支持自动监听刷新）\nCtrl + 滚轮：调整图片墙大小　鼠标侧键：大图上下切图\nEsc：逐层退回（退出全屏 / 收起信息栏 / 返回图片墙 / 收起筛选 / 取消多选）\nF11：全屏（自动隐藏工具栏）　外观支持跟随系统 / 深色 / 浅色\n\n左侧“图片格式关联”可单独勾选 23 种格式，添加到“打开方式”，再由 Windows 设置完成默认应用选择。移动或更换程序位置后重新保存关联。\n\n超长竖图按总像素预算自适应突破 4096 限制（最高 16384 像素）；GIF / WebP 支持播放、暂停、逐帧、定位和倍速：空格播放/暂停，[ 和 ] 逐帧。显示旋转不会修改原文件。", "LightFrame（清览）", MessageBoxButton.OK, MessageBoxImage.Information);
 }
 
 public sealed class UserSettings
 {
+    public string? ThemeMode { get; set; }
     public bool Dark { get; set; }
+    public string ResolvedThemeMode() => ThemeMode?.ToLowerInvariant() switch
+    {
+        "dark" => "dark",
+        "light" => "light",
+        "system" => "system",
+        _ => Dark ? "dark" : "system"
+    };
     public double TileWidth { get; set; } = 210;
     public bool IncludeSubfolders { get; set; }
     public bool Square { get; set; }

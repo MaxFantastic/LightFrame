@@ -1,24 +1,24 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="清览 Qinglan — 面向 Windows 11 x64 的轻盈高速本地图片查看器" width="100%"/>
+<img src="docs/assets/banner.svg" alt="LightFrame（清览）— Light 系列 Windows 11 轻盈高速本地图片查看器" width="100%"/>
 
 <br/><br/>
 
-[![Version](https://img.shields.io/badge/版本-v0.7.0_测试版-007AFF?style=flat-square)](https://github.com/MaxFantastic/qinglan/releases/tag/v0.7.0)
-[![Platform](https://img.shields.io/badge/平台-Windows_11_x64-1D1D1F?style=flat-square&logo=windows11&logoColor=white)](https://github.com/MaxFantastic/qinglan/releases/tag/v0.7.0)
+[![Version](https://img.shields.io/badge/版本-v0.8.0_Light_系列-007AFF?style=flat-square)](https://github.com/MaxFantastic/LightFrame/releases/tag/v0.8.0)
+[![Suite](https://img.shields.io/badge/Light_Suite-浏览器_·_看图_·_播放器-38BDF8?style=flat-square)](https://github.com/MaxFantastic)
+[![Platform](https://img.shields.io/badge/平台-Windows_11_x64-1D1D1F?style=flat-square&logo=windows11&logoColor=white)](https://github.com/MaxFantastic/LightFrame/releases/tag/v0.8.0)
 [![Runtime](https://img.shields.io/badge/技术栈-.NET_10_WPF-512BD4?style=flat-square&logo=dotnet&logoColor=white)](Qinglan.csproj)
-[![Tests](https://img.shields.io/badge/自测验证-221_项通过-10B981?style=flat-square)](docs/testing.md)
-[![Installer](https://img.shields.io/badge/安装包-Inno_Setup_6-3B82F6?style=flat-square)](installer/Qinglan.iss)
+[![Installer](https://img.shields.io/badge/安装包-Inno_Setup_6-3B82F6?style=flat-square)](installer/LightFrame.iss)
 
 <p>
-  <strong>留一点时间，看照片。</strong><br/>
-  将轻盈简洁的瀑布流相册体验、极速 38 ms 4K 解码与克制的内存控制融为一体，支持 23 种格式关联、GIF/WebP 动图、ZIP/CBZ 图包与 EXIF 信息查看。
+  <strong>LightFrame（清览）— 留一点时间，看照片。</strong><br/>
+  正式并入 <strong>Light 系列</strong>（<a href="https://github.com/MaxFantastic/LightWindow">LightWindow</a> · <a href="https://github.com/MaxFantastic/LightFrame">LightFrame</a> · <a href="https://github.com/MaxFantastic/LightPlayer">LightPlayer</a>）。将轻盈的瀑布流相册、38 ms 极速 4K 解码、跟随系统主题与克制的内存控制融为一体，支持 23 种格式关联、GIF/WebP 动图、ZIP/CBZ 图包与 EXIF 信息查看。
 </p>
 
 <p>
-  <a href="https://github.com/MaxFantastic/qinglan/releases/download/v0.7.0/Qinglan-0.7.0-Win11-x64-Setup.exe"><strong>下载安装程序 (Setup.exe)</strong></a>
+  <a href="https://github.com/MaxFantastic/LightFrame/releases/download/v0.8.0/LightFrame-0.8.0-win-x64-Setup.exe"><strong>下载安装程序 (Setup.exe)</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/MaxFantastic/qinglan/releases/download/v0.7.0/Qinglan-0.7.0-Win11-x64.zip"><strong>下载免安装便携版 (ZIP)</strong></a>
+  <a href="https://github.com/MaxFantastic/LightFrame/releases/download/v0.8.0/LightFrame-0.8.0-win-x64.zip"><strong>下载免安装便携版 (ZIP)</strong></a>
   &nbsp;·&nbsp;
   <a href="CHANGELOG.md">更新日志</a>
   &nbsp;·&nbsp;
@@ -28,14 +28,29 @@
 </p>
 
 <p>
+  <a href="#light-系列吉祥物与家族矩阵">Light 系列</a> ·
   <a href="#界面预览">界面预览</a> ·
   <a href="#核心功能">核心功能</a> ·
   <a href="#性能表现">性能表现</a> ·
   <a href="#版本更新">版本更新</a> ·
   <a href="#下载与运行">下载与运行</a> ·
-  <a href="#常用快捷键">快捷键</a> ·
-  <a href="#从源码构建">从源码构建</a>
+  <a href="#常用快捷键">快捷键</a>
 </p>
+
+</div>
+
+---
+
+## Light 系列吉祥物与家族矩阵
+
+`LightFrame（清览）` 自 `v0.8.0` 起全面对齐 Light 系列设计语言：**浣熊家族吉祥物**（叠放照片 + 浣熊拓印）、**共享交互肌肉记忆**（`F11` 全屏自动隐藏工具栏、`Esc` 逐层退回、跟随 Windows 系统深浅主题）与 **统一 Inno Setup 6 安装规范**。
+
+<div align="center">
+
+| 浏览器 · [LightWindow](https://github.com/MaxFantastic/LightWindow) | 看图器 · **LightFrame（清览）** | 音视频 · [LightPlayer](https://github.com/MaxFantastic/LightPlayer) |
+| :---: | :---: | :---: |
+| 浣熊 + 地球 | <img src="docs/assets/icon.png" alt="LightFrame 浣熊拓印照片徽标" width="88" /> | 戴耳机的浣熊 |
+| Rust · WebView2 · Svelte | **.NET 10 · WPF · Magick.NET** | Electron · React · Liquid Glass |
 
 </div>
 
@@ -43,13 +58,13 @@
 
 ## 界面预览
 
-> 图库界面支持浅色与深色外观，并随主题同步切换 Windows 11 原生深色标题栏。
+> 图库界面支持 **跟随系统 / 深色 / 浅色** 三态外观，并随主题实时同步切换 Windows 11 原生深色标题栏。
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/gallery-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/gallery-light.png">
-    <img src="docs/assets/gallery-light.png" alt="清览瀑布流图库界面" width="96%"/>
+    <img src="docs/assets/gallery-light.png" alt="LightFrame 瀑布流图库界面" width="96%"/>
   </picture>
 </div>
 
@@ -88,7 +103,7 @@
       <ul>
         <li><strong>单图秒开 + 后台补扫</strong>：双击或拖入单张图片立即解码呈像，同目录其余图片在后台异步补全，零等待看首图。</li>
         <li><strong>无感切图预热</strong>：切图后 30 ms 即按窗口精确清晰度预热相邻 3 张图，命中内存缓存时单帧直出、零闪烁。</li>
-        <li><strong>全屏与置顶专注</strong>：<code>F11</code> 全屏下 2.2 秒自动隐去顶栏与底栏；<code>T</code> / <code>Ctrl + T</code> 一键窗口置顶当参考图。</li>
+        <li><strong>全屏与置顶专注</strong>：<code>F11</code> 全屏下 2.2 秒自动隐去顶栏与底栏；<code>Esc</code> 支持全屏 → 信息栏 → 图库 → 筛选 → 多选逐层退回；<code>T</code> / <code>Ctrl + T</code> 一键窗口置顶。</li>
         <li><strong>细节定制</strong>：支持 <code>R</code> / <code>Shift + R</code> 顺逆时针旋转、鼠标侧键切图、滚轮切图/缩放切换、<code>G</code> 底部缩略图条，以及放大 <code>&gt;= 300%</code> 自动锐利像素采样。</li>
       </ul>
     </td>
@@ -106,10 +121,10 @@
     <td width="50%" valign="top">
       <h3>实用工具与 Win11 原生体验</h3>
       <ul>
-        <li><strong>EXIF 与色彩配置</strong>：<code>I</code> / <code>Alt + Enter</code> 查看仅读文件头解析的相机、镜头、焦距/光圈/快门/ISO、ICC 与 GPS；Magick 通道支持内嵌 ICC 转 sRGB。</li>
+        <li><strong>跟随系统主题 + EXIF 查看</strong>：支持「跟随系统 / 深色 / 浅色」实时外观同步；<code>I</code> / <code>Alt + Enter</code> 查看相机、镜头、曝光参数、ICC 与 GPS；Magick 通道支持内嵌 ICC 转 sRGB。</li>
         <li><strong>剪贴板与格式转换</strong>：<code>Ctrl + Alt + C</code> 复制图像画面（含透明通道与旋转）；<code>Ctrl + V</code> 直接粘贴看图（<code>Ctrl + S</code> 存 PNG）；<code>Ctrl + Shift + S</code> 另存为 PNG/JPG/WebP/BMP。</li>
         <li><strong>透明图智能棋盘格</strong>：自动检测透明通道并铺设中性灰棋盘格，支持按 <code>B</code> 在自动 / 棋盘格 / 浅色 / 深色画布间切换。</li>
-        <li><strong>系统级融合</strong>：基于 NamedPipe 的单窗口复用、跨屏安全窗口位置记忆、大图原位删图/重命名（不闪回图库），以及可回滚的 <code>HKCU</code> 格式关联注册。</li>
+        <li><strong>系统级融合</strong>：基于 NamedPipe 的单窗口复用、跨屏安全窗口位置记忆、大图原位删图/重命名，以及可回滚的 <code>HKCU\Software\LightFrame</code> 格式关联。</li>
       </ul>
     </td>
   </tr>
@@ -119,7 +134,7 @@
 
 ## 性能表现
 
-基于 `0.7.0` 自包含发布版单文件（`Qinglan.exe`，Windows 11 / Intel Core i9-13980HX / 隔离缓存实测）：
+基于 `0.7.0` 同内核自包含发布版（Windows 11 / Intel Core i9-13980HX / 隔离缓存实测）：
 
 | 测试场景 | 实测指标 | 说明 |
 | --- | --- | --- |
@@ -133,19 +148,18 @@
 
 ## 版本更新
 
-### `v0.7.0`（2026-12-05）· 全面提速与桌面体验跃升
+### `v0.8.0`（2026-12-11）· 并入 Light 系列 & 统一体验规范
 
-- **加载与切图大提速**：常规原生格式改为进程内异步 WIC 解码、2 路并发与 `96 MiB` 缓存；切图后 30 ms 精准预热前 2 张 + 后 1 张，缓存命中零冗余淡入；缩略图并发与内存缓存同步扩容。
-- **单实例复用与目录自动监听**：支持 NamedPipe 单窗口复用与 650 ms 防抖的 `FileSystemWatcher` 自动刷新。
-- **超长图、ICC 与锐利放大**：超长图按 12 MP 预算放开至最高 `16384 px`；修复 Magick 通道 ICC 转 sRGB；高倍放大自动切 `NearestNeighbor`。
-- **多选批量整理与图包直看**：支持图库多选悬浮批量操作条、瀑布流同列上下导航、`.zip` / `.cbz` 压缩包直看。
-- **高效看图套件**：新增窗口置顶、滚轮切图可配、虚拟化底部缩略图条、另存为/格式转换与 Inno Setup 6 安装程序。
+- **全新定名与浣熊拓印图标**：正式由 `Qinglan（清览）` 定名为 **LightFrame（清览）**，主程序更新为 `LightFrame.exe`，启用叠放照片 + 浣熊拓印吉祥物徽标。
+- **共享肌肉记忆**：新增 **跟随 Windows 系统深浅主题**（实时监听系统外观切换）与 **`Esc` 五级逐层退回**。
+- **统一安装与数据规范**：安装位置统一至 `%LOCALAPPDATA%\Programs\LightFrame`、数据目录迁移至 `%LOCALAPPDATA%\LightFrame`（自动无损导入旧版 `QinglanPrototype` 设置与收藏），沿用原 `AppId` 支持旧版清览平滑覆盖升级。
 
 <details>
-<summary>查看历史版本摘要（v0.6.0 / v0.5.1）或前往 <a href="CHANGELOG.md">CHANGELOG.md</a></summary>
+<summary>查看历史版本摘要（v0.7.0 / v0.6.0 / v0.5.1）或前往 <a href="CHANGELOG.md">CHANGELOG.md</a></summary>
 
-- **v0.6.0 (2026-12-05)**：单图启动秒进大图 + 后台补扫目录；全屏 2.2 秒自动隐藏工具栏；Win11 深色标题栏与多屏安全窗口记忆；大图原位删图/移图/重命名；透明图自动棋盘格与画布切换；顺/逆时针旋转与快捷键；EXIF 拍摄信息侧栏；`Ctrl+Alt+C` 复制图像画面与 `Ctrl+V` 粘贴看图。
-- **v0.5.1 (2026-12-02)**：首次发布至 GitHub；新增当前用户 23 种图片格式关联入口（写入 `HKCU`、支持回滚保护与跳转系统默认应用设置页）、小窗口侧栏优化与 `--open` 参数支持。
+- **v0.7.0 (2026-12-05)**：常规原生图改用进程内异步 WIC 解码并提速至 38 ms 级；NamedPipe 单窗口复用；650 ms 目录自动监听；超长图按 12 MP 放开至 16384 px；ICC 转 sRGB；放大 ≥300% 锐利采样；图库多选批量整理；`.zip`/`.cbz` 图包直看；窗口置顶、虚拟化底部缩略图条、格式转换另存与 Inno Setup 安装程序。
+- **v0.6.0 (2026-12-05)**：单图启动秒进大图 + 后台补扫目录；全屏 2.2 秒自动隐藏工具栏；Win11 深色标题栏与多屏安全窗口记忆；大图原位删图/移图/重命名；透明图自动棋盘格与画布切换；顺/逆时针旋转；EXIF 拍摄信息侧栏；`Ctrl+Alt+C` 复制图像画面与 `Ctrl+V` 粘贴看图。
+- **v0.5.1 (2026-12-02)**：首次发布至 GitHub；新增当前用户 23 种图片格式关联入口与 `--open` 参数支持。
 
 </details>
 
@@ -153,15 +167,15 @@
 
 ## 下载与运行
 
-前往 [v0.7.0 Release](https://github.com/MaxFantastic/qinglan/releases/tag/v0.7.0) 获取最新版，安装包与便携包均已内置 .NET 运行时、图像库、第三方许可与示例图片：
+前往 [v0.8.0 Release](https://github.com/MaxFantastic/LightFrame/releases/tag/v0.8.0) 获取最新版，安装包与便携包均已内置 .NET 运行时、图像库、第三方许可与示例图片：
 
 | 分发形式 | 文件名 | 适用场景 |
 | --- | --- | --- |
-| **安装程序（推荐）** | [`Qinglan-0.7.0-Win11-x64-Setup.exe`](https://github.com/MaxFantastic/qinglan/releases/download/v0.7.0/Qinglan-0.7.0-Win11-x64-Setup.exe) | 基于 Inno Setup 6，一键安装、创建开始菜单与桌面快捷方式，支持标准卸载 |
-| **免安装便携版** | [`Qinglan-0.7.0-Win11-x64.zip`](https://github.com/MaxFantastic/qinglan/releases/download/v0.7.0/Qinglan-0.7.0-Win11-x64.zip) | 解压到固定文件夹后直接双击 `Qinglan.exe` 运行，无需安装 |
+| **安装程序（推荐）** | [`LightFrame-0.8.0-win-x64-Setup.exe`](https://github.com/MaxFantastic/LightFrame/releases/download/v0.8.0/LightFrame-0.8.0-win-x64-Setup.exe) | 基于 Inno Setup 6，默认安装至 `%LOCALAPPDATA%\Programs\LightFrame`，支持旧版清览直接覆盖升级与标准卸载 |
+| **免安装便携版** | [`LightFrame-0.8.0-win-x64.zip`](https://github.com/MaxFantastic/LightFrame/releases/download/v0.8.0/LightFrame-0.8.0-win-x64.zip) | 解压到固定文件夹后直接双击 `LightFrame.exe` 运行，无需安装 |
 
-- **设为默认看图器**：在左侧边栏打开**“图片格式关联”**，勾选所需扩展名后点击**“保存并设置默认…”**，在弹出的 Windows 设置页面完成默认应用选择；程序位置变动后重新保存即可更新路径。
-- **本地数据位置**：设置、收藏与缩略图缓存保存在 `%LOCALAPPDATA%\QinglanPrototype`，各自独立，不影响原图文件。
+- **设为默认看图器**：在左侧边栏打开**“图片格式关联”**，勾选所需扩展名后点击**“保存并设置默认…”**，在弹出的 Windows 设置页面选择 **LightFrame** 即可；程序位置变动后重新保存即可更新路径。
+- **本地数据位置**：设置、收藏与缩略图缓存保存在 `%LOCALAPPDATA%\LightFrame`（旧版 `%LOCALAPPDATA%\QinglanPrototype` 中的 `settings.json` 与 `favorites.json` 会在首次启动时自动保留迁入）。
 
 ---
 
@@ -173,9 +187,9 @@
 | 场景 | 操作 | 快捷键 |
 | --- | --- | --- |
 | **图库** | 打开文件夹 / 搜索名称或子目录 / 刷新 | `Ctrl + O` / `Ctrl + F` / `F5` |
-| **图库** | 全选 / 加选 / 连续多选 / 取消多选 | `Ctrl + A` / `Ctrl + 点击` / `Shift + 点击` / `Esc` |
+| **图库** | 全选 / 加选 / 连续多选 / 取消多选或筛选 | `Ctrl + A` / `Ctrl + 点击` / `Shift + 点击` / `Esc` |
 | **图库** | 调整缩略图大小 / 打开大图 / 右键菜单 | `Ctrl + 滚轮` / `双击` · `Enter` · `空格` / `Shift + F10` |
-| **大图** | 上一张、下一张 / 首张、尾张 / 返回图库 | `←` · `→` · `鼠标侧键` / `Home` · `End` / `Esc` |
+| **大图** | 上一张、下一张 / 首张、尾张 / 逐层退回 | `←` · `→` · `鼠标侧键` / `Home` · `End` / `Esc` |
 | **大图** | 适应窗口 / 100% 查看 / 缩放 | `0` / `1` / `+` · `-` · `滚轮` |
 | **大图** | 顺时针 / 逆时针旋转 / 切换画布背景 | `R` / `Shift + R` / `B` |
 | **大图** | 底部缩略图条 / 窗口置顶 / 全屏 | `G` / `T` · `Ctrl + T` / `F11` |
@@ -201,10 +215,10 @@
 需要 Windows 11 与 **.NET 10 SDK**，项目固定使用 `Magick.NET-Q8-x64 14.16.0`；如需生成安装包，另需 **Inno Setup 6**。
 
 ```powershell
-git clone https://github.com/MaxFantastic/qinglan.git
-cd qinglan
+git clone https://github.com/MaxFantastic/LightFrame.git
+cd LightFrame
 dotnet restore Qinglan.csproj
-dotnet publish Qinglan.csproj -c Release -r win-x64 --self-contained true -o artifacts/publish
+dotnet publish Qinglan.csproj -c Release -r win-x64 --self-contained true --disable-build-servers -o artifacts/publish
 ```
 
 一键打包发布自包含单文件、示例图、Inno Setup 安装程序与便携 ZIP（输出至 `artifacts/release/`）：
@@ -217,6 +231,6 @@ powershell -ExecutionPolicy Bypass -File installer\build-installer.ps1
 
 ## 测试与许可
 
-程序内置缩略图、静态大图、动图、文件管理与图包、布局测量、界面交互、格式关联与编解码 8 组自动化验证入口（运行方式与样本要求见 [docs/testing.md](docs/testing.md)）。`0.7.0` 发布版共 **221 项自测通过**（1 项符号链接检查因权限跳过；`--self-test` 因未随仓提供外部 `sample.heic` 触发 Magick 无 HEIC 编码代理限制除外）。
+程序内置缩略图、静态大图、动图、文件管理与图包、布局测量、界面交互、格式关联与编解码 8 组自动化验证入口（运行方式与样本要求见 [docs/testing.md](docs/testing.md)）。
 
 本项目源代码尚未指定开源许可证；第三方组件许可声明保留在 [third-party-licenses](third-party-licenses)。

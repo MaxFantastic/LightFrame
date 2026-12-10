@@ -12,9 +12,39 @@ namespace Qinglan;
 
 public static class AppPaths
 {
-    public static readonly string Root = Environment.GetEnvironmentVariable("QINGLAN_DATA_DIR") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "QinglanPrototype");
+    public static readonly string Root = ResolveRoot();
     public static readonly string Cache = Path.Combine(Root, "Thumbnails");
-    static AppPaths() { Directory.CreateDirectory(Root); Directory.CreateDirectory(Cache); }
+    static AppPaths()
+    {
+        Directory.CreateDirectory(Root);
+        Directory.CreateDirectory(Cache);
+        MigrateLegacyDataIfNeeded();
+    }
+    private static string ResolveRoot()
+    {
+        string? custom = Environment.GetEnvironmentVariable("LIGHTFRAME_DATA_DIR")
+            ?? Environment.GetEnvironmentVariable("QINGLAN_DATA_DIR");
+        if (!string.IsNullOrWhiteSpace(custom)) return custom;
+        return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LightFrame");
+    }
+    private static void MigrateLegacyDataIfNeeded()
+    {
+        if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("LIGHTFRAME_DATA_DIR")) ||
+            !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("QINGLAN_DATA_DIR")))
+            return;
+        try
+        {
+            string legacy = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "QinglanPrototype");
+            if (!Directory.Exists(legacy)) return;
+            foreach (string name in new[] { "settings.json", "favorites.json" })
+            {
+                string src = Path.Combine(legacy, name);
+                string dst = Path.Combine(Root, name);
+                if (File.Exists(src) && !File.Exists(dst)) File.Copy(src, dst, overwrite: false);
+            }
+        }
+        catch { }
+    }
     public static string Key(PhotoItem item, int size) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"v2|{item.Path}|{item.Length}|{item.Modified.Ticks}|{size}")));
     public static void TrimCache()
     {

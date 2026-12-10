@@ -125,7 +125,7 @@ public partial class MainWindow
             _scanNotes = (favorites ? "" : recursive ? " · 包含子文件夹" : "") + (result.SkippedFolders > 0 ? $" · 跳过 {result.SkippedFolders} 个目录" : "") + (result.MissingFiles > 0 ? $" · {result.MissingFiles} 项暂时离线" : "");
             FolderText.Text = favorites ? $"{_all.Count:N0} 项 · 共 {_favorites.Count:N0} 个收藏记录" : $"{_all.Count:N0} 项 · {_folder}";
             FolderText.ToolTip = favorites ? "收藏不会复制原图；磁盘离线时保留收藏记录。" : _folder;
-            Title = $"{Heading.Text} · 清览"; UpdateLibraryNavigation();
+            Title = $"{Heading.Text} · LightFrame"; UpdateLibraryNavigation();
             ApplyFilter(selectedPath); Scroller.ScrollToVerticalOffset(offset); committed = true;
             int selected = selectedPath == null ? -1 : _visible.FindIndex(p => p.Path.Equals(selectedPath, StringComparison.OrdinalIgnoreCase));
             if (selected < 0 && priorIndex >= 0 && _visible.Count > 0) selected = Math.Min(priorIndex, _visible.Count - 1);
@@ -134,7 +134,7 @@ public partial class MainWindow
         }
         catch (OperationCanceledException) { if (!_closed && version == _folderVersion) ShowToast("已停止扫描，保留原来的浏览内容。"); }
         catch (Exception ex)
-        { if (!_closed && version == _folderVersion) MessageBox.Show(this, "读取没有完成。\n\n" + ex.Message, "清览", MessageBoxButton.OK, MessageBoxImage.Information); }
+        { if (!_closed && version == _folderVersion) MessageBox.Show(this, "读取没有完成。\n\n" + ex.Message, "LightFrame（清览）", MessageBoxButton.OK, MessageBoxImage.Information); }
         finally
         {
             if (!_closed && version == _folderVersion)
@@ -164,7 +164,7 @@ public partial class MainWindow
             _scanNotes = " · 图包预览" + (session.SkippedCount > 0 ? $" · 跳过 {session.SkippedCount} 项" : "");
             FolderText.Text = $"{_all.Count:N0} 项 · 图包 · {archivePath}";
             FolderText.ToolTip = archivePath;
-            Title = $"{Heading.Text} · 清览";
+            Title = $"{Heading.Text} · LightFrame";
             UpdateLibraryNavigation();
             ApplyFilter(resetScroll: true);
             if (_visible.Count > 0) Wall.Select(0);
@@ -172,7 +172,7 @@ public partial class MainWindow
         }
         catch (OperationCanceledException) { if (!_closed && version == _folderVersion) ShowToast("已停止打开图包"); }
         catch (Exception ex)
-        { if (!_closed && version == _folderVersion) MessageBox.Show(this, "无法打开图包。\n\n" + ex.Message, "清览", MessageBoxButton.OK, MessageBoxImage.Information); }
+        { if (!_closed && version == _folderVersion) MessageBox.Show(this, "无法打开图包。\n\n" + ex.Message, "LightFrame（清览）", MessageBoxButton.OK, MessageBoxImage.Information); }
         finally
         {
             if (!_closed && version == _folderVersion)
@@ -541,7 +541,7 @@ public partial class MainWindow
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, "导出没有完成。\n\n" + ex.Message, "清览", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(this, "导出没有完成。\n\n" + ex.Message, "LightFrame（清览）", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
     private void CopyPhoto(PhotoItem item, bool pathOnly)
@@ -714,12 +714,12 @@ public partial class MainWindow
             if (relocateFavorite)
             {
                 try { if (target == null) _favorites.Remove(item.Path); else _favorites.Relocate(item.Path, target); }
-                catch (Exception ex) { MessageBox.Show(this, "文件操作已完成，但收藏路径未保存。\n\n" + ex.Message, "清览", MessageBoxButton.OK, MessageBoxImage.Information); }
+                catch (Exception ex) { MessageBox.Show(this, "文件操作已完成，但收藏路径未保存。\n\n" + ex.Message, "LightFrame（清览）", MessageBoxButton.OK, MessageBoxImage.Information); }
             }
             ShowToast(done);
         }
         catch (OperationCanceledException) { ShowToast("已取消文件操作"); }
-        catch (Exception ex) { MessageBox.Show(this, "文件操作没有完成。\n\n" + ex.Message, "清览", MessageBoxButton.OK, MessageBoxImage.Information); }
+        catch (Exception ex) { MessageBox.Show(this, "文件操作没有完成。\n\n" + ex.Message, "LightFrame（清览）", MessageBoxButton.OK, MessageBoxImage.Information); }
         finally { _fileOperationBusy = false; UpdateLibraryNavigation(); }
         if (changed && reloadOnSuccess) await ReloadLibraryAsync(selected);
         else if (!changed && !File.Exists(item.Path)) await RemovePhotoInPlaceAsync(item);

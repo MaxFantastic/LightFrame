@@ -8,11 +8,12 @@ $samplesDir = Join-Path $repoRoot 'artifacts\samples'
 $releaseDir = Join-Path $repoRoot 'artifacts\release'
 $portableStage = Join-Path $repoRoot 'artifacts\portable-stage'
 
-Write-Host '==> Publishing Qinglan (Release, win-x64, self-contained)...'
-dotnet publish Qinglan.csproj -c Release -r win-x64 --self-contained true -o $publishDir
+Write-Host '==> Publishing LightFrame (Release, win-x64, self-contained)...'
+if (Test-Path $publishDir) { Remove-Item -Path $publishDir -Recurse -Force }
+dotnet publish Qinglan.csproj -c Release -r win-x64 --self-contained true --disable-build-servers -o $publishDir
 if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed with exit code $LASTEXITCODE" }
 
-$exe = Join-Path $publishDir 'Qinglan.exe'
+$exe = Join-Path $publishDir 'LightFrame.exe'
 if (-not (Test-Path $exe)) { throw "Published executable missing: $exe" }
 
 Write-Host '==> Generating bundled sample images...'
@@ -41,7 +42,7 @@ if (Test-Path $releaseDir) { Remove-Item -Path $releaseDir -Recurse -Force }
 New-Item -ItemType Directory -Path $releaseDir | Out-Null
 
 Write-Host '==> Compiling Inno Setup installer...'
-& $iscc (Join-Path $PSScriptRoot 'Qinglan.iss')
+& $iscc (Join-Path $PSScriptRoot 'LightFrame.iss')
 if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
 
 Write-Host '==> Building portable ZIP package...'
@@ -57,17 +58,17 @@ Copy-Item -Path (Join-Path $repoRoot 'third-party-licenses') -Destination (Join-
 Copy-Item -Path $staticSamples -Destination (Join-Path $portableStage '示例图片') -Recurse
 Copy-Item -Path $animSamples -Destination (Join-Path $portableStage '动图示例') -Recurse
 
-$zipPath = Join-Path $releaseDir 'Qinglan-0.7.0-Win11-x64.zip'
+$zipPath = Join-Path $releaseDir 'LightFrame-0.8.0-win-x64.zip'
 Compress-Archive -Path (Join-Path $portableStage '*') -DestinationPath $zipPath -CompressionLevel Optimal -Force
 Remove-Item -Path $portableStage -Recurse -Force
 
 Write-Host '==> Writing SHA256SUMS.txt...'
-$setupPath = Join-Path $releaseDir 'Qinglan-0.7.0-Win11-x64-Setup.exe'
+$setupPath = Join-Path $releaseDir 'LightFrame-0.8.0-win-x64-Setup.exe'
 $sumsPath = Join-Path $releaseDir 'SHA256SUMS.txt'
 $hashes = @(
-    "$((Get-FileHash $setupPath -Algorithm SHA256).Hash)  Qinglan-0.7.0-Win11-x64-Setup.exe",
-    "$((Get-FileHash $zipPath -Algorithm SHA256).Hash)  Qinglan-0.7.0-Win11-x64.zip",
-    "$((Get-FileHash $exe -Algorithm SHA256).Hash)  Qinglan.exe"
+    "$((Get-FileHash $setupPath -Algorithm SHA256).Hash)  LightFrame-0.8.0-win-x64-Setup.exe",
+    "$((Get-FileHash $zipPath -Algorithm SHA256).Hash)  LightFrame-0.8.0-win-x64.zip",
+    "$((Get-FileHash $exe -Algorithm SHA256).Hash)  LightFrame.exe"
 )
 Set-Content -Path $sumsPath -Value $hashes -Encoding UTF8
 

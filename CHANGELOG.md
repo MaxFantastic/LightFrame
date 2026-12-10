@@ -1,5 +1,22 @@
 # 更新日志 · Changelog
 
+## 0.8.0 (2026-12-11)
+
+**正式并入 Light 系列，定名为 LightFrame（清览）**，与 `LightWindow`、`LightPlayer` 统一品牌视觉、交互习惯与安装包规范。
+
+### 新增与变更
+
+- **并入 Light 系列与全新品牌视觉**
+  - 软件正式定名为 **LightFrame（清览）**，主程序文件名由 `Qinglan.exe` 升级为 `LightFrame.exe`，程序版本升级至 `0.8.0`。
+  - 启用全新 **Light 系列浣熊吉祥物图标**：叠放相框与浣熊拓印设计（内含 16–256 px 九档高清 `.ico` 与应用内侧栏徽标）。
+  - 注册表文件关联入口同步升级为 `LightFrame` / `LightFrame.Image.1`（`HKCU\Software\LightFrame`），默认本地数据目录迁移至 `%LOCALAPPDATA%\LightFrame` 并保留从旧版 `%LOCALAPPDATA%\QinglanPrototype` 自动无损导入 `settings.json` 与 `favorites.json`。
+- **共享肌肉记忆（交互与系统主题统一）**
+  - **跟随系统深浅主题**：新增 **跟随 Windows 系统深浅色** 主题模式并实时响应系统外观切换（支持在「跟随系统 / 深色 / 浅色」之间循环切换）。
+  - **`Esc` 逐层退回**：按优先级依次响应退出全屏 → 收起图片信息栏 → 返回图库 → 收起筛选面板 → 取消图库多选；继续保持 `F11` 全屏自动隐藏工具栏。
+- **统一安装与发布规范**
+  - 安装脚本升级为 `installer/LightFrame.iss`（沿用原 `AppId`，支持从旧版清览 `0.7.0` 覆盖安装并自动清理旧版 `Qinglan.exe`），默认安装至 `%LOCALAPPDATA%\Programs\LightFrame`。
+  - 发布产物统一命名为 `LightFrame-0.8.0-win-x64-Setup.exe`、`LightFrame-0.8.0-Win11-x64.zip` 与 `SHA256SUMS.txt`。
+
 ## 0.7.0 (2026-12-05)
 
 补齐与主流离线看图软件（Honeyview / ImageGlass 等）相比最影响高频体验的 4 项能力。
